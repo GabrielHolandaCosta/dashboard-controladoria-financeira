@@ -27,8 +27,8 @@ Este checklist mapeia cada ponto solicitado no enunciado para uma entrega concre
 | Alto volume de notas fiscais de serviço | Campo `tipoNota`, filtro por tipo e base simulada com serviços |
 | Alto volume de notas fiscais de insumos | Campo `tipoNota`, filtro por tipo e base simulada com insumos |
 | Múltiplas empresas | Filtro de empresa, mapa de risco e base com quatro empresas |
-| Diversos centros de custo | Campo `centroCusto` na base e exportação CSV |
-| Contratos e fornecedores recorrentes | Campo `contrato`, campo `fornecedor` e painel "Fornecedores recorrentes" |
+| Diversos centros de custo | Filtro de centro de custo, coluna na tabela crítica, base e exportação CSV |
+| Contratos e fornecedores recorrentes | Coluna de contrato na tabela crítica, campo `fornecedor` e painel "Fornecedores recorrentes" |
 
 ## Dores Atuais
 

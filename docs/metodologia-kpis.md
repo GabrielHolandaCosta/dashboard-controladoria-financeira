@@ -71,7 +71,7 @@ Os SLAs utilizados no dashboard são premissas de gestão para o case:
 - Título até autorização: até 3 dias.
 - Ciclo completo recomendado: até 10 dias.
 
-Em uma operação real, esses parâmetros podem ser ajustados por tipo de nota, empresa, fornecedor, centro de custo ou política interna.
+Em uma operação real, esses parâmetros podem ser ajustados por tipo de nota, empresa, fornecedor, contrato, centro de custo ou política interna.
 
 ## Priorização de Risco
 

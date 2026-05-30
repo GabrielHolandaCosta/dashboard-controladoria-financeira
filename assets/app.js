@@ -40,6 +40,7 @@ const state = {
   company: "all",
   type: "all",
   sector: "all",
+  costCenter: "all",
   owner: "all",
 };
 
@@ -49,6 +50,7 @@ const elements = {
   companyFilter: document.querySelector("#companyFilter"),
   typeFilter: document.querySelector("#typeFilter"),
   sectorFilter: document.querySelector("#sectorFilter"),
+  costCenterFilter: document.querySelector("#costCenterFilter"),
   ownerFilter: document.querySelector("#ownerFilter"),
   resetFilters: document.querySelector("#resetFilters"),
   exportCsv: document.querySelector("#exportCsv"),
@@ -70,6 +72,7 @@ function populateFilters() {
   fillSelect(elements.companyFilter, unique(invoices.map((item) => item.empresa)));
   fillSelect(elements.typeFilter, unique(invoices.map((item) => item.tipoNota)));
   fillSelect(elements.sectorFilter, unique(invoices.map((item) => item.setor)));
+  fillSelect(elements.costCenterFilter, unique(invoices.map((item) => item.centroCusto)));
   fillSelect(elements.ownerFilter, unique(invoices.map((item) => item.responsavel)));
 }
 
@@ -86,6 +89,7 @@ function bindFilters() {
     ["company", elements.companyFilter],
     ["type", elements.typeFilter],
     ["sector", elements.sectorFilter],
+    ["costCenter", elements.costCenterFilter],
     ["owner", elements.ownerFilter],
   ];
 
@@ -102,6 +106,7 @@ function bindFilters() {
     state.company = "all";
     state.type = "all";
     state.sector = "all";
+    state.costCenter = "all";
     state.owner = "all";
 
     elements.startDate.value = state.startDate;
@@ -109,6 +114,7 @@ function bindFilters() {
     elements.companyFilter.value = "all";
     elements.typeFilter.value = "all";
     elements.sectorFilter.value = "all";
+    elements.costCenterFilter.value = "all";
     elements.ownerFilter.value = "all";
 
     render();
@@ -144,6 +150,7 @@ function getFilteredInvoices() {
       matches(invoice.empresa, state.company) &&
       matches(invoice.tipoNota, state.type) &&
       matches(invoice.setor, state.sector) &&
+      matches(invoice.centroCusto, state.costCenter) &&
       matches(invoice.responsavel, state.owner)
     );
   });
@@ -491,7 +498,7 @@ function renderCriticalTable(data) {
   if (!criticalRows.length) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="9">
+        <td colspan="11">
           <div class="empty-state">Nenhum registro crítico para o filtro selecionado</div>
         </td>
       </tr>
@@ -507,6 +514,8 @@ function renderCriticalTable(data) {
           <td><strong>${escapeHtml(item.id)}</strong></td>
           <td>${escapeHtml(item.empresa)}</td>
           <td>${escapeHtml(item.fornecedor)}</td>
+          <td>${escapeHtml(item.contrato)}</td>
+          <td>${escapeHtml(item.centroCusto)}</td>
           <td>${escapeHtml(item.tipoNota)}</td>
           <td>${escapeHtml(item.etapaAtual)}</td>
           <td>${escapeHtml(item.responsavel)}</td>
@@ -825,7 +834,7 @@ function buildInvoices() {
   return Array.from({ length: 72 }, (_, index) => {
     const i = index + 1;
     const company = companies[index % companies.length];
-    const sector = sectors[(index * 2 + 1) % sectors.length];
+    const sector = sectors[(index * 5 + 1) % sectors.length];
     const [supplier, contract] = suppliers[(index * 3 + 2) % suppliers.length];
     const issueDate = addDays(TODAY, -8 - ((index * 5) % 82));
     const value = 6800 + ((index * 7913) % 54000) + (index % 9 === 0 ? 36000 : 0);
@@ -876,7 +885,7 @@ function buildInvoices() {
       autorizacao: autorizacao ? toInputDate(autorizacao) : "",
       vencimento: toInputDate(dueDate),
       valor: value,
-      responsavel: owners[(index * 4 + 1) % owners.length],
+      responsavel: owners[(index * 5 + 1) % owners.length],
       aprovador: approvers[(index * 3) % approvers.length],
       etapaAtual,
     };

@@ -53,7 +53,7 @@ O teste confirma que o dashboard inicializa e preenche os principais blocos de K
 - Fornecedores recorrentes por volume e valor.
 - Mapa de risco por empresa e setor.
 - Lista de passivos emitidos e ainda não escriturados.
-- Tabela de notas críticas priorizadas por risco.
+- Tabela de notas críticas priorizadas por risco, com contrato e centro de custo.
 - Exportação CSV do recorte filtrado.
 
 ## Recortes Gerenciais
@@ -64,6 +64,7 @@ O dashboard permite analisar o cenário por:
 - Empresa.
 - Tipo de nota fiscal: serviço ou insumo.
 - Setor.
+- Centro de custo.
 - Responsável.
 
 Esses recortes foram escolhidos para refletir o cenário do case: múltiplas empresas, centros de custo, fornecedores recorrentes e necessidade de acompanhamento por área responsável.
@@ -77,7 +78,7 @@ A base incluída é simulada, mas foi modelada com comportamento operacional rea
 - Notas escrituradas sem título financeiro.
 - Notas com título gerado, mas sem autorização.
 - Vencimentos próximos e vencimentos vencidos.
-- Variação por empresa, setor, contrato, fornecedor e responsável.
+- Variação por empresa, setor, centro de custo, contrato, fornecedor e responsável.
 
 Em uma implantação real, essa camada seria substituída por carga via ERP, banco de dados, API ou arquivo exportado periodicamente.
 
@@ -89,5 +90,5 @@ A solução entrega uma visão prática para que a controladoria consiga:
 - Reduzir atrasos entre emissão, escrituração, título e aprovação.
 - Acompanhar passivos ainda não lançados.
 - Melhorar o planejamento de caixa.
-- Identificar gargalos por empresa, setor, fornecedor e responsável.
+- Identificar gargalos por empresa, setor, centro de custo, fornecedor e responsável.
 - Priorizar ações antes que os vencimentos impactem o fluxo de caixa.

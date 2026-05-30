@@ -104,4 +104,15 @@ if (missing.length) {
   throw new Error(`Dashboard não preencheu os seletores esperados: ${missing.join(", ")}`);
 }
 
+const optionChecks = {
+  empresa: getElement("#companyFilter").children.length,
+  setor: getElement("#sectorFilter").children.length,
+  centroCusto: getElement("#costCenterFilter").children.length,
+  responsavel: getElement("#ownerFilter").children.length,
+};
+
+if (optionChecks.setor < 5 || optionChecks.centroCusto < 5 || optionChecks.responsavel < 5) {
+  throw new Error(`Filtros gerenciais com poucas opções: ${JSON.stringify(optionChecks)}`);
+}
+
 console.log("Smoke test aprovado: dashboard inicializou e renderizou os principais blocos.");

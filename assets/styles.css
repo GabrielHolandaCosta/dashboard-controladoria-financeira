@@ -131,7 +131,7 @@ h2 {
 
 .filters {
   display: grid;
-  grid-template-columns: repeat(6, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 12px;
   margin: 14px 0 18px;
   padding: 14px;

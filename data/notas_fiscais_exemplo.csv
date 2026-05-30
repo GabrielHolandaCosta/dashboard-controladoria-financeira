@@ -1,0 +1,21 @@
+NF;Empresa;Centro de custo;Setor;Fornecedor;Contrato;Tipo;Emissao;Entrada ERP;Titulo AP;Autorizacao;Vencimento;Valor;Responsavel;Aprovador;Etapa atual
+NF-02601;Alvorada Energia;CC-220 Manutencao;Manutencao;Prisma Tecnologia;CTR-2026-009;Servico;2026-05-21;2026-05-23;2026-05-26;2026-05-28;2026-06-15;50713;Bruno Lima;Mariana Costa;Autorizado
+NF-02602;Atlantico Logistica;CC-310 Backoffice;TI;Logis Transportes;CTR-2026-014;Insumo;2026-05-16;2026-05-19;2026-05-21;;2026-06-06;22626;Felipe Andrade;Henrique Alves;Aguardando autorizacao
+NF-02603;Horizonte Alimentos;CC-410 Tecnologia;Suprimentos;Matriz Facilities;CTR-2026-046;Insumo;2026-05-11;;;;2026-05-26;30539;Diego Torres;Patricia Melo;Sem escrituracao ERP
+NF-02604;Vereda Mineracao;CC-520 Obras;Manutencao;Nova Engenharia;CTR-2026-041;Servico;2026-05-06;2026-05-12;2026-05-15;2026-05-19;2026-06-05;74452;Ana Paula;Rafael Nunes;Autorizado
+NF-02605;Alvorada Energia;CC-110 Operacoes;TI;Orion Insumos;CTR-2026-033;Insumo;2026-05-01;2026-05-10;2026-05-15;;2026-05-31;62165;Elisa Martins;Mariana Costa;Aguardando autorizacao
+NF-02606;Atlantico Logistica;CC-220 Manutencao;Suprimentos;Omega Energia;CTR-2026-021;Insumo;2026-04-26;2026-05-08;;;2026-06-25;30078;Camila Rocha;Henrique Alves;Sem titulo financeiro
+NF-02607;Horizonte Alimentos;CC-310 Backoffice;Manutencao;Tecno Parts;CTR-2026-037;Servico;2026-04-21;2026-04-22;2026-04-24;2026-04-27;2026-05-11;45991;Bruno Lima;Patricia Melo;Autorizado
+NF-02608;Vereda Mineracao;CC-410 Tecnologia;TI;Delta Consultoria;CTR-2026-052;Insumo;2026-04-16;2026-04-21;2026-04-23;;2026-05-16;13904;Felipe Andrade;Rafael Nunes;Aguardando autorizacao
+NF-02609;Alvorada Energia;CC-520 Obras;Suprimentos;Atlas Manutencao;CTR-2026-018;Insumo;2026-04-11;;;;2026-05-26;21817;Diego Torres;Mariana Costa;Sem escrituracao ERP
+NF-02610;Atlantico Logistica;CC-110 Operacoes;Manutencao;Viva Seguranca;CTR-2026-027;Servico;2026-04-06;2026-04-20;2026-04-23;2026-04-26;2026-05-06;133730;Ana Paula;Henrique Alves;Autorizado
+NF-02611;Horizonte Alimentos;CC-220 Manutencao;TI;Prisma Tecnologia;CTR-2026-009;Insumo;2026-04-01;2026-04-03;2026-04-09;;2026-05-11;37643;Elisa Martins;Patricia Melo;Aguardando autorizacao
+NF-02612;Vereda Mineracao;CC-310 Backoffice;Suprimentos;Logis Transportes;CTR-2026-014;Insumo;2026-03-27;;;;2026-04-17;45556;Camila Rocha;Rafael Nunes;Sem escrituracao ERP
+NF-02613;Alvorada Energia;CC-410 Tecnologia;Manutencao;Matriz Facilities;CTR-2026-046;Servico;2026-03-22;2026-03-26;2026-03-28;2026-03-30;2026-04-21;59469;Bruno Lima;Mariana Costa;Autorizado
+NF-02614;Atlantico Logistica;CC-520 Obras;TI;Nova Engenharia;CTR-2026-041;Insumo;2026-03-17;2026-03-23;2026-03-26;;2026-05-01;73382;Felipe Andrade;Henrique Alves;Aguardando autorizacao
+NF-02615;Horizonte Alimentos;CC-110 Operacoes;Suprimentos;Orion Insumos;CTR-2026-033;Insumo;2026-03-12;2026-03-21;;;2026-04-26;33295;Diego Torres;Patricia Melo;Sem titulo financeiro
+NF-02616;Vereda Mineracao;CC-220 Manutencao;Manutencao;Omega Energia;CTR-2026-021;Servico;2026-03-07;2026-03-19;2026-03-24;2026-04-02;2026-05-06;47208;Ana Paula;Rafael Nunes;Autorizado
+NF-02617;Alvorada Energia;CC-310 Backoffice;TI;Tecno Parts;CTR-2026-037;Insumo;2026-05-18;2026-05-19;2026-05-21;2026-05-24;2026-06-17;55121;Elisa Martins;Mariana Costa;Autorizado
+NF-02618;Atlantico Logistica;CC-410 Tecnologia;Suprimentos;Delta Consultoria;CTR-2026-052;Servico;2026-05-13;2026-05-18;2026-05-20;;2026-06-12;19034;Camila Rocha;Henrique Alves;Aguardando autorizacao
+NF-02619;Horizonte Alimentos;CC-520 Obras;Manutencao;Atlas Manutencao;CTR-2026-018;Insumo;2026-05-08;;;;2026-05-29;26947;Bruno Lima;Patricia Melo;Sem escrituracao ERP
+NF-02620;Vereda Mineracao;CC-110 Operacoes;TI;Viva Seguranca;CTR-2026-027;Insumo;2026-05-03;2026-05-11;2026-05-14;2026-05-17;2026-06-02;62860;Felipe Andrade;Rafael Nunes;Autorizado

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Controladoria AP | Previsibilidade Financeira</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Dashboard gerencial</p>
+          <h1>Controladoria AP</h1>
+          <p class="subtitle">Previsibilidade financeira para notas fiscais, ERP, contas a pagar e aprovações.</p>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="button secondary" id="resetFilters" type="button" title="Limpar filtros">
+            <span aria-hidden="true">↺</span>
+            Limpar
+          </button>
+          <button class="button primary" id="exportCsv" type="button" title="Exportar base filtrada">
+            <span aria-hidden="true">CSV</span>
+            Exportar
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="filters" aria-label="Filtros do dashboard">
+          <label>
+            <span>Data inicial</span>
+            <input id="startDate" type="date" />
+          </label>
+          <label>
+            <span>Data final</span>
+            <input id="endDate" type="date" />
+          </label>
+          <label>
+            <span>Empresa</span>
+            <select id="companyFilter"></select>
+          </label>
+          <label>
+            <span>Tipo</span>
+            <select id="typeFilter"></select>
+          </label>
+          <label>
+            <span>Setor</span>
+            <select id="sectorFilter"></select>
+          </label>
+          <label>
+            <span>Responsável</span>
+            <select id="ownerFilter"></select>
+          </label>
+        </section>
+
+        <section class="kpi-grid" aria-label="Indicadores principais">
+          <article class="kpi-card accent-teal">
+            <span class="kpi-label">Passivo mapeado</span>
+            <strong id="kpiTotalLiability">R$ 0</strong>
+            <span id="kpiTotalLiabilityHint">0 notas no filtro</span>
+          </article>
+          <article class="kpi-card accent-blue">
+            <span class="kpi-label">Saída prevista 30 dias</span>
+            <strong id="kpiForecast30">R$ 0</strong>
+            <span id="kpiForecast30Hint">vencimentos futuros</span>
+          </article>
+          <article class="kpi-card accent-amber">
+            <span class="kpi-label">Sem escrituração ERP</span>
+            <strong id="kpiNotPosted">0</strong>
+            <span id="kpiNotPostedHint">passivos ainda não lançados</span>
+          </article>
+          <article class="kpi-card accent-red">
+            <span class="kpi-label">Risco crítico</span>
+            <strong id="kpiCritical">0</strong>
+            <span id="kpiCriticalHint">notas com atraso ou vencimento próximo</span>
+          </article>
+          <article class="kpi-card accent-violet">
+            <span class="kpi-label">Ciclo médio total</span>
+            <strong id="kpiCycle">0 dias</strong>
+            <span id="kpiCycleHint">emissão até autorização</span>
+          </article>
+          <article class="kpi-card accent-green">
+            <span class="kpi-label">SLA de lançamento</span>
+            <strong id="kpiSla">0%</strong>
+            <span id="kpiSlaHint">emissão até entrada no ERP</span>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel span-7">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Lead time operacional</p>
+                <h2>Tempo médio por etapa</h2>
+              </div>
+              <span id="cycleSample" class="pill">0 notas</span>
+            </div>
+            <canvas id="cycleChart" height="280" aria-label="Gráfico de tempo médio por etapa"></canvas>
+          </article>
+
+          <article class="panel span-5">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Próximos vencimentos</p>
+                <h2>Previsão de caixa</h2>
+              </div>
+              <span id="forecastWindow" class="pill">30 dias</span>
+            </div>
+            <canvas id="forecastChart" height="280" aria-label="Gráfico de previsão de caixa"></canvas>
+          </article>
+
+          <article class="panel span-4">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Backlog</p>
+                <h2>Notas por etapa</h2>
+              </div>
+            </div>
+            <canvas id="stageChart" height="250" aria-label="Gráfico de backlog por etapa"></canvas>
+          </article>
+
+          <article class="panel span-4">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Aprovação</p>
+                <h2>Gargalos por responsável</h2>
+              </div>
+            </div>
+            <canvas id="ownerChart" height="250" aria-label="Gráfico de gargalos por responsável"></canvas>
+          </article>
+
+          <article class="panel span-4">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Concentração</p>
+                <h2>Fornecedores recorrentes</h2>
+              </div>
+            </div>
+            <div id="supplierList" class="rank-list"></div>
+          </article>
+        </section>
+
+        <section class="insight-strip">
+          <article>
+            <p class="panel-kicker">Síntese executiva</p>
+            <h2>Leitura do cenário filtrado</h2>
+          </article>
+          <div id="insights" class="insight-list"></div>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel span-6">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Empresas e setores</p>
+                <h2>Mapa de risco operacional</h2>
+              </div>
+            </div>
+            <div id="riskMatrix" class="matrix"></div>
+          </article>
+
+          <article class="panel span-6">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Passivos não escriturados</p>
+                <h2>Notas emitidas sem entrada no ERP</h2>
+              </div>
+              <span id="unpostedTotal" class="pill">R$ 0</span>
+            </div>
+            <div id="unpostedList" class="compact-table"></div>
+          </article>
+
+          <article class="panel span-12">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Priorização</p>
+                <h2>Notas críticas para ação da controladoria</h2>
+              </div>
+              <span id="tableCount" class="pill">0 registros</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>NF</th>
+                    <th>Empresa</th>
+                    <th>Fornecedor</th>
+                    <th>Tipo</th>
+                    <th>Etapa atual</th>
+                    <th>Responsável</th>
+                    <th>Vencimento</th>
+                    <th>Valor</th>
+                    <th>Risco</th>
+                  </tr>
+                </thead>
+                <tbody id="criticalTable"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="assets/app.js"></script>
+  </body>
+</html>

@@ -19,6 +19,10 @@ class FakeElement {
   addEventListener(eventName, callback) {
     this.listeners[eventName] = callback;
   }
+
+  click() {
+    this.clicked = true;
+  }
 }
 
 class FakeCanvas extends FakeElement {
@@ -56,6 +60,8 @@ const fakeContext = {
 
 const elements = new Map();
 const canvasIds = new Set(["#cycleChart", "#forecastChart", "#stageChart", "#ownerChart"]);
+let createdLink;
+let exportedBlob;
 
 function getElement(selector) {
   if (!elements.has(selector)) {
@@ -68,7 +74,14 @@ function getElement(selector) {
 const sandbox = {
   console,
   Blob,
-  URL,
+  TextEncoder,
+  URL: {
+    createObjectURL(blob) {
+      exportedBlob = blob;
+      return "blob:test";
+    },
+    revokeObjectURL() {},
+  },
   Option: function Option(text, value) {
     return { text, value };
   },
@@ -78,7 +91,10 @@ const sandbox = {
   },
   document: {
     querySelector: getElement,
-    createElement: () => new FakeElement("created"),
+    createElement: () => {
+      createdLink = new FakeElement("created");
+      return createdLink;
+    },
   },
 };
 
@@ -115,4 +131,28 @@ if (optionChecks.setor < 5 || optionChecks.centroCusto < 5 || optionChecks.respo
   throw new Error(`Filtros gerenciais com poucas opções: ${JSON.stringify(optionChecks)}`);
 }
 
-console.log("Smoke test aprovado: dashboard inicializou e renderizou os principais blocos.");
+getElement("#exportExcel").listeners.click();
+
+if (
+  !createdLink?.download?.endsWith(".xlsx") ||
+  !createdLink.clicked ||
+  exportedBlob?.type !== "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" ||
+  exportedBlob.size < 1000
+) {
+  throw new Error("Exportação Excel não gerou um arquivo .xlsx válido.");
+}
+
+exportedBlob
+  .arrayBuffer()
+  .then((buffer) => {
+    const signature = [...new Uint8Array(buffer.slice(0, 4))].map((byte) => String.fromCharCode(byte)).join("");
+    if (signature !== "PK\u0003\u0004") {
+      throw new Error("Arquivo Excel gerado não possui assinatura XLSX/ZIP válida.");
+    }
+
+    console.log("Smoke test aprovado: dashboard inicializou, renderizou e exportou Excel válido.");
+  })
+  .catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });

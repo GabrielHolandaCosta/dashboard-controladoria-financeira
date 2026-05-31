@@ -27,7 +27,7 @@ Este checklist mapeia cada ponto solicitado no enunciado para uma entrega concre
 | Alto volume de notas fiscais de serviço | Campo `tipoNota`, filtro por tipo e base simulada com serviços |
 | Alto volume de notas fiscais de insumos | Campo `tipoNota`, filtro por tipo e base simulada com insumos |
 | Múltiplas empresas | Filtro de empresa, mapa de risco e base com quatro empresas |
-| Diversos centros de custo | Filtro de centro de custo, coluna na tabela crítica, base e exportação CSV |
+| Diversos centros de custo | Filtro de centro de custo, coluna na tabela crítica, base e exportação Excel |
 | Contratos e fornecedores recorrentes | Coluna de contrato na tabela crítica, campo `fornecedor` e painel "Fornecedores recorrentes" |
 
 ## Dores Atuais
@@ -46,14 +46,14 @@ Este checklist mapeia cada ponto solicitado no enunciado para uma entrega concre
 | --- | --- |
 | Prever saídas financeiras futuras com maior antecedência | Previsão de caixa e vencimentos próximos |
 | Reduzir atrasos operacionais | SLAs, lead time por etapa e identificação de gargalos |
-| Melhorar o planejamento de caixa | KPI de saída prevista, passivo mapeado e exportação CSV |
+| Melhorar o planejamento de caixa | KPI de saída prevista, passivo mapeado e exportação Excel |
 | Aumentar previsibilidade financeira | Dashboard consolidado com recortes gerenciais |
 | Apoiar decisões estratégicas do contas a pagar | Síntese executiva, risco crítico e priorização de notas |
 
 ## Itens Extras Incluídos
 
 - Layout responsivo para apresentação em notebook ou tela maior.
-- Exportação CSV do recorte filtrado.
+- Exportação Excel do recorte filtrado.
 - Documentação da metodologia de cálculo.
 - Base exemplo para defesa da solução.
 - Classificação de risco por atraso, vencimento e valor.

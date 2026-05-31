@@ -22,7 +22,7 @@ Não há dependência externa, instalação de pacote ou conexão com internet. 
 
 - `index.html`: dashboard executivo.
 - `assets/styles.css`: identidade visual, responsividade e layout.
-- `assets/app.js`: base simulada, regras de negócio, KPIs, filtros, gráficos e exportação.
+- `assets/app.js`: base simulada, regras de negócio, KPIs, filtros, gráficos e exportação Excel.
 - `server.js`: servidor local opcional para apresentação.
 - `data/notas_fiscais_exemplo.csv`: amostra estruturada da base operacional.
 - `docs/metodologia-kpis.md`: critérios de cálculo, SLAs e premissas.
@@ -54,7 +54,7 @@ O teste confirma que o dashboard inicializa e preenche os principais blocos de K
 - Mapa de risco por empresa e setor.
 - Lista de passivos emitidos e ainda não escriturados.
 - Tabela de notas críticas priorizadas por risco, com contrato e centro de custo.
-- Exportação CSV do recorte filtrado.
+- Exportação Excel do recorte filtrado, com colunas dimensionadas, filtro e cabeçalho fixo.
 
 ## Recortes Gerenciais
 
